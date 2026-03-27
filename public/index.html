@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRM Básico</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1>CRM Básico</h1>
+      <div id="userInfo" class="user-info"></div>
+    </header>
+
+    <main>
+      <section id="loginSection">
+        <h2>Login</h2>
+        <form id="loginForm">
+          <label>Usuário<input type="text" id="username" required /></label>
+          <label>Senha<input type="password" id="password" required /></label>
+          <button type="submit">Entrar</button>
+        </form>
+        <p class="hint">Use <strong>admin/admin</strong> para começar.</p>
+      </section>
+
+      <section id="appSection" class="hidden">
+        <nav class="tabs">
+          <button data-section="dashboard" class="active">Dashboard</button>
+          <button data-section="customers">Clientes</button>
+          <button data-section="orders">Pedidos</button>
+          <button data-section="history">Histórico</button>
+          <button id="logoutButton">Sair</button>
+        </nav>
+
+        <div id="dashboardSection" class="panel">
+          <h2>Dashboard Financeiro</h2>
+          <div class="grid">
+            <div class="card"><strong>Total de clientes</strong><span id="totalClients">0</span></div>
+            <div class="card"><strong>Clientes ativos</strong><span id="activeClients">0</span></div>
+            <div class="card"><strong>Total de pedidos</strong><span id="totalOrders">0</span></div>
+            <div class="card"><strong>Faturamento</strong><span id="revenue">R$ 0.00</span></div>
+            <div class="card"><strong>Pedidos pendentes</strong><span id="pendingOrders">0</span></div>
+          </div>
+          <div class="status-panels">
+            <div>
+              <h3>Status de clientes</h3>
+              <ul id="clientStatusList"></ul>
+            </div>
+            <div>
+              <h3>Status de pedidos</h3>
+              <ul id="orderStatusList"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div id="customersSection" class="panel hidden">
+          <h2>Cadastro de Clientes</h2>
+          <form id="customerForm">
+            <input type="hidden" id="customerId" />
+            <label>Nome<input type="text" id="customerName" required /></label>
+            <label>Email<input type="email" id="customerEmail" /></label>
+            <label>Telefone<input type="text" id="customerPhone" /></label>
+            <label>Status<select id="customerStatus">
+              <option value="active">Ativo</option>
+              <option value="inactive">Inativo</option>
+              <option value="prospect">Prospect</option>
+            </select></label>
+            <label>Observações<textarea id="customerNotes"></textarea></label>
+            <button type="submit">Salvar cliente</button>
+          </form>
+          <table>
+            <thead>
+              <tr><th>Nome</th><th>Status</th><th>Email</th><th>Telefone</th><th>Ações</th></tr>
+            </thead>
+            <tbody id="customersTable"></tbody>
+          </table>
+        </div>
+
+        <div id="ordersSection" class="panel hidden">
+          <h2>Controle de Pedidos</h2>
+          <form id="orderForm">
+            <input type="hidden" id="orderId" />
+            <label>Cliente<select id="orderCustomerId"></select></label>
+            <label>Descrição<input type="text" id="orderDescription" required /></label>
+            <label>Valor<input type="number" step="0.01" id="orderAmount" required /></label>
+            <label>Status<select id="orderStatus">
+              <option value="pending">Pendente</option>
+              <option value="completed">Concluído</option>
+              <option value="cancelled">Cancelado</option>
+            </select></label>
+            <button type="submit">Salvar pedido</button>
+          </form>
+          <table>
+            <thead>
+              <tr><th>Cliente</th><th>Descrição</th><th>Valor</th><th>Status</th><th>Ações</th></tr>
+            </thead>
+            <tbody id="ordersTable"></tbody>
+          </table>
+        </div>
+
+        <div id="historySection" class="panel hidden">
+          <h2>Histórico de alterações</h2>
+          <table>
+            <thead>
+              <tr><th>Data</th><th>Entidade</th><th>Ação</th><th>Detalhes</th></tr>
+            </thead>
+            <tbody id="historyTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
